@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmzy Shop — Freshness from farms. Delivered to you.</title>
+  <meta name="description" content="Shop fresh farm groceries across 11 categories on Farmzy.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+  <link rel="apple-touch-icon" href="assets/logo-icon.svg">
+  <meta name="theme-color" content="#173F2B">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Playfair+Display:ital,wght@0,600;0,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <script src="https://unpkg.com/lucide@latest" async onload="window.Farmzy && window.Farmzy.renderIcons()"></script>
+</head>
+<body>
+  <!-- Customer Application Header -->
+  <header class="shop-app-header site-header">
+    <div class="shop-header-main">
+      <a href="index.html" class="brand-link" aria-label="Farmzy Home">
+        <img src="assets/logo.svg" alt="Farmzy — Freshness from farms. Delivered to you." class="brand-link__img">
+      </a>
+
+      <div class="location-picker">
+        <div class="location-picker__icon">
+          <i data-lucide="map-pin" style="width:17px;height:17px;"></i>
+        </div>
+        <div class="location-picker__meta">
+          <label class="location-picker__label" for="shop-location-select">Delivering To (Demo)</label>
+          <select id="shop-location-select" class="location-picker__select"></select>
+        </div>
+        <button type="button" id="edit-address-btn" class="btn btn--ghost btn--sm" style="padding:4px 8px;font-size:0.74rem;" title="Custom delivery address">Edit</button>
+      </div>
+
+      <div class="shop-search-wrap">
+        <div class="shop-search-bar">
+          <i data-lucide="search" style="width:18px;height:18px;color:var(--rs-text-muted);flex-shrink:0;"></i>
+          <input
+            type="search"
+            id="shop-search-input"
+            placeholder="Search for vegetables, fruits, rice, pulses, dairy..."
+            aria-label="Search groceries"
+            autocomplete="off"
+          >
+        </div>
+        <div class="search-suggestions" id="search-suggestions"></div>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-badge-btn" data-shop-nav="wishlist" title="Wishlist" aria-label="Wishlist">
+          <i data-lucide="heart" style="width:18px;height:18px;"></i>
+          <span class="nav-badge-count is-empty" id="nav-wishlist-count">0</span>
+        </button>
+        <button type="button" class="nav-badge-btn" data-open-cart title="Open Farmzy Basket" aria-label="Shopping Cart">
+          <i data-lucide="shopping-basket" style="width:18px;height:18px;"></i>
+          <span class="nav-badge-count is-empty" id="nav-cart-count">0</span>
+        </button>
+        <div id="nav-auth-slot"></div>
+      </div>
+    </div>
+
+    <!-- Customer App Navigation Strip -->
+    <nav class="shop-subnav" aria-label="Customer App Navigation">
+      <div class="shop-subnav__inner">
+        <button type="button" class="shop-subnav__btn is-active" data-shop-nav="home">
+          <i data-lucide="home" style="width:15px;height:15px;"></i> Shopping Home
+        </button>
+        <button type="button" class="shop-subnav__btn" data-shop-nav="catalog">
+          <i data-lucide="layout-grid" style="width:15px;height:15px;"></i> Categories
+        </button>
+        <button type="button" class="shop-subnav__btn" data-shop-nav="search">
+          <i data-lucide="search" style="width:15px;height:15px;"></i> Search
+        </button>
+        <button type="button" class="shop-subnav__btn" data-shop-nav="wishlist">
+          <i data-lucide="heart" style="width:15px;height:15px;"></i> Wishlist
+        </button>
+        <button type="button" class="shop-subnav__btn" data-open-cart>
+          <i data-lucide="shopping-basket" style="width:15px;height:15px;"></i> Cart
+        </button>
+        <button type="button" class="shop-subnav__btn" data-shop-nav="orders">
+          <i data-lucide="package-check" style="width:15px;height:15px;"></i> My Orders
+        </button>
+        <button type="button" class="shop-subnav__btn" data-shop-nav="account">
+          <i data-lucide="user" style="width:15px;height:15px;"></i> My Account
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="shop-main-wrap">
+    <div class="container" id="shop-app-root"></div>
+  </main>
+
+  <!-- Custom Address Modal -->
+  <div class="modal-backdrop" id="address-modal">
+    <div class="modal-card" style="max-width:440px;padding:28px;">
+      <button type="button" class="modal-close" id="address-modal-close" aria-label="Close">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+      <h3 style="font-size:1.35rem;margin-bottom:8px;">Delivery Address (Demo)</h3>
+      <p style="font-size:0.86rem;color:var(--rs-text-muted);margin-bottom:14px;">Enter your street, neighbourhood, and pincode for demo checkout.</p>
+      <form id="custom-address-form" style="display:grid;gap:12px;">
+        <textarea class="form-control" id="custom-address-input" rows="2" placeholder="e.g. 14, 100 Feet Road, Indiranagar, Bengaluru 560038" required></textarea>
+        <button type="submit" class="btn btn--primary">Save Delivery Address</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Blinkit-Style Basket Bar & Compare Pill -->
+  <button type="button" class="floating-compare-pill" id="floating-compare-pill">
+    <i data-lucide="scale" style="width:16px;height:16px;color:var(--rs-green);"></i>
+    <span id="floating-compare-text">Compare (0)</span>
+  </button>
+
+  <div class="floating-basket-bar" id="floating-basket-bar">
+    <div class="floating-basket-bar__info" id="floating-basket-text">0 items · ₹0</div>
+    <button type="button" class="btn btn--gold btn--sm" data-open-cart>
+      View Basket &amp; Checkout →
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.12);">
+        <img src="assets/logo-dark.svg" alt="Farmzy — Freshness from farms. Delivered to you." class="footer-logo-dark">
+        <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:0.9rem;">
+          <a href="index.html">Home</a>
+          <a href="farmer.html">Farmer Portal</a>
+          <a href="login.html">Sign In</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 <strong data-brand-name>Farmzy</strong> · <span data-brand-slogan>Freshness from farms. Delivered to you.</span></span>
+        <span class="demo-disclaimer">
+          Frontend Demo Only: Cart, wishlist, and demo orders persist locally in LocalStorage. No real payments or physical deliveries.
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/passport.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/orders.js"></script>
+  <script>
+    (function () {
+      const FZ = window.Farmzy;
+      const Products = window.FarmzyProducts;
+      const Auth = window.FarmzyAuth;
+      const Cart = window.FarmzyCart;
+      const Orders = window.FarmzyOrders;
+
+      const CATEGORY_ICONS = {
+        'All': 'layout-grid',
+        'Vegetables': 'carrot',
+        'Fruits': 'apple',
+        'Rice & Grains': 'wheat',
+        'Pulses & Lentils': 'bean',
+        'Dairy & Eggs': 'milk',
+        'Spices & Masalas': 'flame',
+        'Flour & Millets': 'cookie',
+        'Oils': 'droplets',
+        'Dry Fruits': 'nut',
+        'Organic Produce': 'sprout',
+        'Seasonal Harvest': 'sun'
+      };
+
+      const state = {
+        view: 'home', // 'home' | 'catalog' | 'wishlist' | 'orders' | 'account'
+        category: 'All',
+        farmerId: '',
+        query: '',
+        priceBand: 'all',
+        inStockOnly: false,
+        sort: 'popular',
+        pendingPassportId: ''
+      };
+
+      function initLocationPicker() {
+        const select = document.getElementById('shop-location-select');
+        if (!select) return;
+
+        function populateOptions() {
+          const currentLoc = FZ.getDeliveryLocation();
+          const list = FZ.DEMO_LOCATIONS.includes(currentLoc)
+            ? FZ.DEMO_LOCATIONS
+            : [currentLoc, ...FZ.DEMO_LOCATIONS];
+          select.innerHTML = list
+            .map((loc) => `<option value="${FZ.escapeHTML(loc)}" ${loc === currentLoc ? 'selected' : ''}>${FZ.escapeHTML(loc)}</option>`)
+            .join('');
+        }
+
+        populateOptions();
+        select.addEventListener('change', () => {
+          FZ.setDeliveryLocation(select.value);
+          FZ.showToast('Delivery location updated.');
+        });
+
+        const modal = document.getElementById('address-modal');
+        const input = document.getElementById('custom-address-input');
+        document.getElementById('edit-address-btn').addEventListener('click', () => {
+          input.value = FZ.getDeliveryLocation();
+          modal.classList.add('is-open');
+        });
+        document.getElementById('address-modal-close').addEventListener('click', () => {
+          modal.classList.remove('is-open');
+        });
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('is-open');
+        });
+        document.getElementById('custom-address-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = input.value.trim();
+          if (val.length < 4) return;
+          FZ.setDeliveryLocation(val);
+          populateOptions();
+          modal.classList.remove('is-open');
+          FZ.showToast('Custom delivery address saved.');
+        });
+      }
+
+      function readUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        const cat = params.get('category');
+        const q = params.get('q');
+        const farmer = params.get('farmer');
+        const passportParam = params.get('passport');
+        const hash = window.location.hash.replace('#', '');
+
+        if (hash === 'orders' || hash === 'wishlist' || hash === 'account' || hash === 'catalog') {
+          state.view = hash;
+        }
+        if (passportParam) {
+          state.pendingPassportId = passportParam;
+        } else if (hash.startsWith('passport=')) {
+          state.pendingPassportId = decodeURIComponent(hash.slice(9));
+        }
+        if (cat && FZ.SHOP_CATEGORIES.includes(cat)) {
+          state.category = cat;
+          state.view = 'catalog';
+        }
+        if (farmer) {
+          state.farmerId = farmer;
+          state.view = 'catalog';
+        }
+        if (q) {
+          state.query = q;
+          state.view = 'catalog';
+          document.getElementById('shop-search-input').value = q;
+        }
+      }
+
+      function syncSubnav() {
+        document.querySelectorAll('[data-shop-nav]').forEach((btn) => {
+          const target = btn.dataset.shopNav;
+          const isMatch = target === state.view || (target === 'search' && state.view === 'catalog' && state.query);
+          if (btn.classList.contains('shop-subnav__btn')) {
+            btn.classList.toggle('is-active', isMatch);
+          }
+        });
+      }
+
+      function renderCarouselSection(id, title, subtitle, list, viewAllCat) {
+        if (!list.length) return '';
+        return `
+          <section class="shop-section">
+            <div class="shop-section-head">
+              <div>
+                <h2 class="shop-section-title">${FZ.escapeHTML(title)}</h2>
+                <p style="font-size:0.86rem;color:var(--rs-text-muted);">${FZ.escapeHTML(subtitle)}</p>
+              </div>
+              <button type="button" class="btn btn--outline btn--sm" data-view-all="${FZ.escapeHTML(viewAllCat)}">
+                View All →
+              </button>
+            </div>
+            <div class="shop-carousel" id="${FZ.escapeHTML(id)}">
+              ${list.map(Products.buildProductCardHTML).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderCategoryTiles(allProducts, activeCat) {
+        const activeCategories = FZ.SHOP_CATEGORIES.filter((cat) =>
+          allProducts.some((p) => p.category === cat)
+        );
+        const tiles = ['All', ...activeCategories];
+        return tiles
+          .map((cat) => {
+            const count = cat === 'All'
+              ? allProducts.length
+              : allProducts.filter((p) => p.category === cat).length;
+            const icon = CATEGORY_ICONS[cat] || 'package';
+            const cls = activeCat === cat ? 'is-active' : '';
+            return `
+              <button type="button" class="shop-cat-tile ${cls}" data-shop-cat="${FZ.escapeHTML(cat)}">
+                <div class="shop-cat-tile__icon">
+                  <i data-lucide="${icon}" style="width:20px;height:20px;"></i>
+                </div>
+                <span class="shop-cat-tile__name">${cat === 'All' ? 'All Groceries' : FZ.escapeHTML(cat)}</span>
+                <span class="shop-cat-tile__count">${count} ${count === 1 ? 'item' : 'items'}</span>
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      function renderShoppingHome(root) {
+        const all = Products.getAllProducts();
+        const bestsellers = all.filter((p) => p.bestseller).slice(0, 8);
+        const vegetables = all.filter((p) => p.category === 'Vegetables');
+        const fruits = all.filter((p) => p.category === 'Fruits');
+        const staples = all.filter((p) =>
+          ['Rice & Grains', 'Pulses & Lentils', 'Flour & Millets'].includes(p.category)
+        );
+        const recentAdded = [...all].sort((a, b) => String(b.id).localeCompare(String(a.id))).slice(0, 6);
+        const farmerPicks = all.filter((p) => p.farmerPick);
+        const deals = all.filter((p) => Number(p.mrp) > Number(p.price));
+
+        root.innerHTML = `
+          <!-- 1. Promotional Harvest Banner -->
+          <section class="shop-promo-wrap">
+            <div class="shop-promo">
+              <div>
+                <span class="shop-promo__eyebrow">Fresh Farm Groceries</span>
+                <h1 class="shop-promo__title">Shop directly from rural farms across India</h1>
+                <p class="shop-promo__desc">
+                  Explore 11 curated grocery aisles with live stock quantities, farmer origin details, and instant basket updates.
+                </p>
+                <div class="shop-promo__badges">
+                  <span class="shop-promo__badge">Farmer-Set Pricing</span>
+                  <span class="shop-promo__badge">Free Demo Delivery ≥ ₹1,500</span>
+                  <span class="shop-promo__badge">${all.length} Live Farm Lots</span>
+                </div>
+              </div>
+              <div class="shop-promo__img-box">
+                <img
+                  src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80"
+                  alt="Fresh vegetables and produce ready for Farmzy shoppers"
+                  onerror="this.onerror=null;this.src='assets/images/produce-placeholder.svg';"
+                >
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Shop by Category -->
+          <section class="shop-section">
+            <div class="shop-section-head">
+              <div>
+                <h2 class="shop-section-title">Shop by Category</h2>
+                <p style="font-size:0.86rem;color:var(--rs-text-muted);">Tap any aisle to filter fresh harvests instantly.</p>
+              </div>
+            </div>
+            <div class="shop-cats-grid">
+              ${renderCategoryTiles(all, 'All')}
+            </div>
+          </section>
+
+          <!-- 3. Bestsellers -->
+          ${renderCarouselSection('car-bestsellers', 'Bestsellers', 'Most popular harvests ordered across households and kitchens', bestsellers, 'All')}
+
+          <!-- 4. Fresh Vegetables -->
+          ${renderCarouselSection('car-vegetables', 'Fresh Vegetables', 'Daily farm-picked tomatoes, onions, and greens', vegetables, 'Vegetables')}
+
+          <!-- 5. Seasonal Fruits -->
+          ${renderCarouselSection('car-fruits', 'Seasonal Fruits', 'Orchard-ripened mangoes, pomegranates, and bananas', fruits, 'Fruits')}
+
+          <!-- 6. Grains & Staples -->
+          ${renderCarouselSection('car-staples', 'Grains, Pulses &amp; Staples', 'Aged Basmati, unpolished toor dal, whole wheat atta, and millets', staples, 'Rice & Grains')}
+
+          <!-- 7. Recently Added Products -->
+          ${renderCarouselSection('car-recent', 'Recently Added Harvests', 'Newest produce lots published by partner farmers', recentAdded, 'newest')}
+
+          <!-- 8. Farmer-Direct Picks -->
+          ${renderCarouselSection('car-farmer-picks', 'Farmer-Direct Picks', 'Signature single-origin oils, honey, jaggery, and spices', farmerPicks, 'Organic Produce')}
+
+          <!-- 9. Harvest Offers & Value Deals (Backed by real MRP vs Price demo data) -->
+          ${renderCarouselSection('car-deals', 'Harvest Value Offers', 'Demo price reductions compared against listed farm MRP', deals, 'All')}
+        `;
+
+        root.querySelectorAll('.shop-carousel').forEach((c) => Products.bindProductGridEvents(c));
+        root.querySelectorAll('[data-shop-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.category = btn.dataset.shopCat;
+            state.view = 'catalog';
+            renderApp();
+          });
+        });
+        root.querySelectorAll('[data-view-all]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.viewAll;
+            if (target === 'newest') {
+              state.category = 'All';
+              state.sort = 'newest';
+            } else {
+              state.category = target;
+              state.sort = 'popular';
+            }
+            state.view = 'catalog';
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      function getFilteredProducts() {
+        let items = Products.getAllProducts();
+
+        if (state.farmerId) {
+          items = items.filter((p) => p.farmerId === state.farmerId);
+        }
+        if (state.category !== 'All') {
+          items = items.filter((p) => p.category === state.category);
+        }
+        if (state.inStockOnly) {
+          items = items.filter((p) => p.available && Number(p.quantity) > 0);
+        }
+        if (state.query.trim()) {
+          const q = state.query.trim().toLowerCase();
+          items = items.filter((p) =>
+            [p.name, p.category, p.farmerName, p.farmName, p.location, p.description]
+              .filter(Boolean)
+              .some((f) => f.toLowerCase().includes(q))
+          );
+        }
+        if (state.priceBand === 'under100') {
+          items = items.filter((p) => p.price < 100);
+        } else if (state.priceBand === '100to300') {
+          items = items.filter((p) => p.price >= 100 && p.price <= 300);
+        } else if (state.priceBand === 'above300') {
+          items = items.filter((p) => p.price > 300);
+        }
+
+        if (state.sort === 'price-asc') {
+          items.sort((a, b) => a.price - b.price);
+        } else if (state.sort === 'price-desc') {
+          items.sort((a, b) => b.price - a.price);
+        } else if (state.sort === 'newest') {
+          items.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+        } else {
+          items.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+        }
+
+        return items;
+      }
+
+      function renderCatalogView(root) {
+        const all = Products.getAllProducts();
+        const filtered = getFilteredProducts();
+
+        root.innerHTML = `
+          <section class="shop-section">
+            <div class="shop-section-head">
+              <div>
+                <h1 class="shop-section-title">${state.category === 'All' ? 'All Fresh Groceries' : FZ.escapeHTML(state.category)}</h1>
+                <p style="font-size:0.88rem;color:var(--rs-text-muted);">
+                  Showing ${filtered.length} ${filtered.length === 1 ? 'product' : 'products'}${state.query ? ` for "${FZ.escapeHTML(state.query)}"` : ''}
+                </p>
+              </div>
+              <button type="button" class="btn btn--ghost btn--sm" data-shop-nav="home">← Back to Shopping Home</button>
+            </div>
+
+            <div class="shop-cats-grid" style="margin-bottom:18px;">
+              ${renderCategoryTiles(all, state.category)}
+            </div>
+
+            <div class="shop-controls">
+              <div class="shop-price-pills" id="shop-price-pills">
+                <button type="button" class="price-pill ${state.priceBand === 'all' ? 'is-active' : ''}" data-price-band="all">All Prices</button>
+                <button type="button" class="price-pill ${state.priceBand === 'under100' ? 'is-active' : ''}" data-price-band="under100">Under ₹100</button>
+                <button type="button" class="price-pill ${state.priceBand === '100to300' ? 'is-active' : ''}" data-price-band="100to300">₹100 – ₹300</button>
+                <button type="button" class="price-pill ${state.priceBand === 'above300' ? 'is-active' : ''}" data-price-band="above300">₹300+</button>
+              </div>
+
+              <div class="shop-sort-group">
+                <label style="display:flex;align-items:center;gap:6px;font-size:0.86rem;cursor:pointer;">
+                  <input type="checkbox" id="shop-in-stock" ${state.inStockOnly ? 'checked' : ''}>
+                  <span>In stock only</span>
+                </label>
+                <select id="shop-sort-select" class="shop-select" aria-label="Sort products">
+                  <option value="popular" ${state.sort === 'popular' ? 'selected' : ''}>Sort: Popular</option>
+                  <option value="price-asc" ${state.sort === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+                  <option value="price-desc" ${state.sort === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+                  <option value="newest" ${state.sort === 'newest' ? 'selected' : ''}>Newest Harvests</option>
+                </select>
+                <button type="button" id="shop-reset-btn" class="btn btn--ghost btn--sm">Clear Filters</button>
+              </div>
+            </div>
+
+            ${
+              filtered.length === 0
+                ? `<div class="empty-state">
+                    <div class="empty-state__icon"><i data-lucide="search-x" style="width:24px;height:24px;"></i></div>
+                    <h3 style="margin-bottom:6px;">No matching groceries found</h3>
+                    <p style="margin-bottom:16px;">Try a different search keyword or reset your filters.</p>
+                    <button type="button" id="empty-clear-btn" class="btn btn--primary btn--sm">Clear All Filters</button>
+                  </div>`
+                : `<div class="products-grid" id="catalog-products-grid">
+                    ${filtered.map(Products.buildProductCardHTML).join('')}
+                  </div>`
+            }
+          </section>
+        `;
+
+        const grid = document.getElementById('catalog-products-grid');
+        if (grid) Products.bindProductGridEvents(grid);
+
+        root.querySelectorAll('[data-shop-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.category = btn.dataset.shopCat;
+            renderApp();
+          });
+        });
+
+        root.querySelectorAll('[data-price-band]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.priceBand = btn.dataset.priceBand;
+            renderApp();
+          });
+        });
+
+        document.getElementById('shop-in-stock').addEventListener('change', (e) => {
+          state.inStockOnly = e.target.checked;
+          renderApp();
+        });
+
+        document.getElementById('shop-sort-select').addEventListener('change', (e) => {
+          state.sort = e.target.value;
+          renderApp();
+        });
+
+        const clearAll = () => {
+          state.category = 'All';
+          state.farmerId = '';
+          state.query = '';
+          state.priceBand = 'all';
+          state.inStockOnly = false;
+          state.sort = 'popular';
+          document.getElementById('shop-search-input').value = '';
+          renderApp();
+        };
+
+        document.getElementById('shop-reset-btn').addEventListener('click', clearAll);
+        const emptyClear = document.getElementById('empty-clear-btn');
+        if (emptyClear) emptyClear.addEventListener('click', clearAll);
+      }
+
+      function renderWishlistView(root) {
+        const ids = Products.getWishlist();
+        const all = Products.getAllProducts();
+        const saved = ids.map((id) => all.find((p) => p.id === id)).filter(Boolean);
+        const hasUnavailable = saved.some((p) => !p.available || Number(p.quantity) <= 0);
+
+        root.innerHTML = `
+          <section class="shop-section">
+            <div class="shop-section-head">
+              <div>
+                <h1 class="shop-section-title">Saved Wishlist</h1>
+                <p style="font-size:0.88rem;color:var(--rs-text-muted);">${saved.length} saved ${saved.length === 1 ? 'item' : 'items'}</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${hasUnavailable ? `<button type="button" id="wish-clean-unavail" class="btn btn--danger btn--sm">Remove Unavailable</button>` : ''}
+                <button type="button" class="btn btn--outline btn--sm" data-shop-nav="home">Continue Shopping</button>
+              </div>
+            </div>
+            ${
+              saved.length === 0
+                ? `<div class="empty-state">
+                    <div class="empty-state__icon"><i data-lucide="heart" style="width:24px;height:24px;"></i></div>
+                    <h3 style="margin-bottom:6px;">Your wishlist is empty</h3>
+                    <p style="margin-bottom:16px;">Tap the heart icon on any product to save it here for quick reordering.</p>
+                    <button type="button" class="btn btn--primary btn--sm" data-shop-nav="catalog">Browse Products</button>
+                  </div>`
+                : `<div class="products-grid" id="shop-wishlist-grid">
+                    ${saved.map(Products.buildProductCardHTML).join('')}
+                  </div>`
+            }
+          </section>
+        `;
+        const grid = document.getElementById('shop-wishlist-grid');
+        if (grid) Products.bindProductGridEvents(grid);
+
+        const cleanBtn = document.getElementById('wish-clean-unavail');
+        if (cleanBtn) {
+          cleanBtn.addEventListener('click', () => {
+            const count = Products.removeUnavailableFromWishlist();
+            FZ.showToast(count ? `Removed ${count} unavailable item(s).` : 'No unavailable items found.');
+            renderApp();
+          });
+        }
+      }
+
+      function renderCustomerLoginGate(root, heading) {
+        const user = Auth.getCurrentUser();
+        if (user && user.role === 'farmer') {
+          root.innerHTML = `
+            <section class="shop-section">
+              <div class="dash-panel" style="max-width:560px;margin:28px auto;text-align:center;">
+                <span class="section-eyebrow" style="margin-bottom:10px;">Role Restriction</span>
+                <h2 style="margin-bottom:8px;">Signed in with a Farmer Account</h2>
+                <p style="color:var(--rs-text-muted);margin-bottom:18px;">
+                  You are currently logged in as <strong>${FZ.escapeHTML(user.name)}</strong> (Farmer). Customer Orders and Account require a Customer account.
+                </p>
+                <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+                  <a href="farmer.html" class="btn btn--primary">Open Farmer Portal</a>
+                  <button type="button" id="cust-signout-switch" class="btn btn--outline">Sign Out &amp; Use Customer Login</button>
+                </div>
+              </div>
+            </section>
+          `;
+          document.getElementById('cust-signout-switch').addEventListener('click', () => {
+            Auth.logout();
+            renderApp();
+          });
+          return;
+        }
+
+        root.innerHTML = `
+          <section class="shop-section">
+            <div class="auth-wrapper" style="margin-top:24px;">
+              <aside class="auth-aside">
+                <div>
+                  <img src="assets/logo-dark.svg" alt="Farmzy" class="auth-logo-dark">
+                  <h2>Customer Sign In</h2>
+                  <p>Sign in with your Farmzy customer credentials to view ${FZ.escapeHTML(heading)}, track farm deliveries, and manage your address.</p>
+                </div>
+                <div class="demo-quick-box">
+                  <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;color:var(--rs-gold);">Supported Customer Credentials</div>
+                  <div style="font-size:0.86rem;">Email: <code>ananya@farmzy.in</code></div>
+                  <div style="font-size:0.86rem;">Password: <code>demo123</code></div>
+                  <div style="font-size:0.74rem;color:rgba(255,255,255,0.65);">LocalStorage demo auth only (not production security).</div>
+                </div>
+              </aside>
+              <section class="auth-main">
+                <h3 style="font-size:1.5rem;margin-bottom:16px;">Sign In to ${FZ.escapeHTML(heading)}</h3>
+                <div id="shop-login-err" class="form-error"></div>
+                <form id="shop-login-form" style="display:grid;gap:14px;">
+                  <div class="form-group">
+                    <label class="form-label" for="sl-email">Customer Email</label>
+                    <input class="form-control" id="sl-email" type="email" placeholder="ananya@farmzy.in" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="sl-pass">Password</label>
+                    <input class="form-control" id="sl-pass" type="password" placeholder="Enter password" required>
+                  </div>
+                  <button type="submit" class="btn btn--primary">Sign In</button>
+                </form>
+                <p style="font-size:0.86rem;color:var(--rs-text-muted);margin-top:16px;">
+                  New customer? <a href="login.html?role=buyer&mode=register&next=shop.html" style="color:var(--rs-green);font-weight:700;text-decoration:underline;">Create a Customer account</a>
+                </p>
+              </section>
+            </div>
+          </section>
+        `;
+
+        document.getElementById('shop-login-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const res = Auth.login(
+            document.getElementById('sl-email').value,
+            document.getElementById('sl-pass').value,
+            'buyer'
+          );
+          const errBox = document.getElementById('shop-login-err');
+          if (!res.ok) {
+            errBox.textContent = res.error;
+            errBox.classList.add('is-visible');
+            return;
+          }
+          FZ.showToast(`Welcome back, ${res.user.name}!`);
+          renderApp();
+        });
+      }
+
+      function renderOrdersView(root) {
+        const user = Auth.getCurrentUser();
+        if (!user || user.role !== 'buyer') {
+          renderCustomerLoginGate(root, 'My Orders');
+          return;
+        }
+
+        const myOrders = Orders.getOrdersForBuyer(user.id);
+        root.innerHTML = `
+          <section class="shop-section">
+            <div class="shop-section-head">
+              <div>
+                <h1 class="shop-section-title">My Orders (${myOrders.length})</h1>
+                <p style="font-size:0.88rem;color:var(--rs-text-muted);">Live order status synchronized with the Farmer Portal.</p>
+              </div>
+              <button type="button" class="btn btn--outline btn--sm" data-shop-nav="home">Continue Shopping</button>
+            </div>
+
+            ${
+              myOrders.length === 0
+                ? `<div class="empty-state">
+                    <div class="empty-state__icon"><i data-lucide="package" style="width:24px;height:24px;"></i></div>
+                    <h3 style="margin-bottom:6px;">No orders placed yet</h3>
+                    <p style="margin-bottom:16px;">Add fresh groceries to your basket and complete a demo checkout to track orders here.</p>
+                    <button type="button" class="btn btn--primary btn--sm" data-shop-nav="catalog">Start Shopping</button>
+                  </div>`
+                : `<div style="display:grid;gap:16px;">
+                    ${myOrders
+                      .map((order) => {
+                        const normalized = Orders.normalizeStatus(order.status);
+                        const stepIdx = Orders.getOrderStepIndex(normalized);
+                        const isDelivered = normalized === 'Delivered';
+                        return `
+                          <div class="order-card">
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                              <div>
+                                <strong style="font-size:1.05rem;color:var(--rs-green-dark);">${FZ.escapeHTML(order.id)}</strong>
+                                <span style="font-size:0.82rem;color:var(--rs-text-muted);margin-left:8px;">
+                                  Placed ${new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · ${FZ.escapeHTML(order.buyerLocation)}
+                                </span>
+                              </div>
+                              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                                <span class="status-pill status-pill--available">${FZ.escapeHTML(normalized)}</span>
+                                <strong>${FZ.formatINR(order.total)}</strong>
+                                <button type="button" class="btn btn--outline btn--sm" data-reorder-id="${FZ.escapeHTML(order.id)}">
+                                  <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i> Reorder
+                                </button>
+                              </div>
+                            </div>
+                            <div style="font-size:0.87rem;color:var(--rs-text-muted);">
+                              ${order.items.map((i) => `${FZ.escapeHTML(i.name)} × ${i.qty} ${FZ.escapeHTML(i.unit)} (Farmer: ${FZ.escapeHTML(i.farmerName)})`).join(' · ')}
+                            </div>
+                            <div class="order-steps">
+                              ${Orders.ORDER_STATUSES.map(
+                                (st, idx) => `
+                                <div class="order-step ${idx <= stepIdx ? 'is-done' : ''}">
+                                  <i data-lucide="${idx <= stepIdx ? 'check-circle-2' : 'circle'}" style="width:14px;height:14px;flex-shrink:0;"></i>
+                                  <span>${FZ.escapeHTML(st)}</span>
+                                </div>
+                              `
+                              ).join('')}
+                            </div>
+                            ${
+                              isDelivered && order.items[0]
+                                ? `<div style="padding-top:10px;border-top:1px solid var(--rs-border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                                    <span style="font-size:0.82rem;color:var(--rs-text-muted);">Delivered! Share feedback on <strong>${FZ.escapeHTML(order.items[0].name)}</strong>:</span>
+                                    <form data-review-form="${FZ.escapeHTML(order.items[0].productId)}" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                                      <select name="rating" class="shop-select" style="padding:5px 8px;font-size:0.82rem;">
+                                        <option value="5">5 ★</option>
+                                        <option value="4">4 ★</option>
+                                        <option value="3">3 ★</option>
+                                      </select>
+                                      <input name="comment" type="text" class="form-control" style="width:220px;padding:5px 10px;font-size:0.82rem;" placeholder="Quick feedback..." required>
+                                      <button type="submit" class="btn btn--primary btn--sm">Submit Review</button>
+                                    </form>
+                                  </div>`
+                                : ''
+                            }
+                          </div>
+                        `;
+                      })
+                      .join('')}
+                  </div>`
+            }
+          </section>
+        `;
+
+        root.querySelectorAll('[data-reorder-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const res = Orders.reorderOrder(btn.dataset.reorderId);
+            if (res.added > 0) {
+              FZ.showToast(`Added ${res.added} item(s) to basket${res.skipped ? ` (${res.skipped} unavailable skipped)` : ''}.`);
+              Cart.openDrawer();
+            } else {
+              FZ.showToast('Items in this order are currently unavailable.', 'error');
+            }
+          });
+        });
+
+        root.querySelectorAll('[data-review-form]').forEach((form) => {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rating = form.querySelector('[name="rating"]').value;
+            const comment = form.querySelector('[name="comment"]').value.trim();
+            if (!comment) return;
+            Products.addReview(form.dataset.reviewForm, rating, comment, user.name);
+            FZ.showToast('Thank you! Your review is now visible on the product.');
+            form.reset();
+          });
+        });
+      }
+
+      function renderAccountView(root) {
+        const user = Auth.getCurrentUser();
+        if (!user || user.role !== 'buyer') {
+          renderCustomerLoginGate(root, 'My Account');
+          return;
+        }
+
+        const recent = Products.getRecentlyViewedProducts();
+        const savedAddresses = FZ.readStorage(FZ.STORAGE_KEYS.SAVED_ADDRESSES, [FZ.DEMO_LOCATIONS[0]]);
+        const activeLoc = FZ.getDeliveryLocation();
+
+        root.innerHTML = `
+          <section class="shop-section">
+            <div class="shop-section-head">
+              <div>
+                <h1 class="shop-section-title">Customer Account</h1>
+                <p style="font-size:0.88rem;color:var(--rs-text-muted);">Signed in as ${FZ.escapeHTML(user.email)}</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn--ghost btn--sm" data-shop-nav="orders">Order History</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-shop-nav="wishlist">Wishlist</button>
+                <button type="button" id="shop-logout-btn" class="btn btn--outline btn--sm">
+                  <i data-lucide="log-out" style="width:15px;height:15px;"></i> Sign Out
+                </button>
+              </div>
+            </div>
+
+            <div class="dash-panel" style="margin-bottom:24px;">
+              <h2 style="font-size:1.3rem;margin-bottom:14px;">Profile Information</h2>
+              <form id="customer-profile-form" class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="cp-name">Full Name</label>
+                  <input class="form-control" id="cp-name" type="text" value="${FZ.escapeHTML(user.name)}" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cp-business">Household / Business</label>
+                  <input class="form-control" id="cp-business" type="text" value="${FZ.escapeHTML(user.businessName || '')}">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cp-phone">Mobile Number</label>
+                  <input class="form-control" id="cp-phone" type="text" value="${FZ.escapeHTML(user.phone || '')}">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cp-location">Primary City / Area</label>
+                  <input class="form-control" id="cp-location" type="text" value="${FZ.escapeHTML(user.location || '')}" required>
+                </div>
+                <div class="form-group form-group--full" style="flex-direction:row;justify-content:flex-end;">
+                  <button type="submit" class="btn btn--primary">Save Profile</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="dash-panel" style="margin-bottom:24px;">
+              <h2 style="font-size:1.3rem;margin-bottom:14px;">Saved Delivery Addresses (${savedAddresses.length})</h2>
+              <div style="display:grid;gap:10px;margin-bottom:14px;">
+                ${savedAddresses
+                  .map(
+                    (addr, idx) => `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;background:var(--rs-cream);border:1px solid var(--rs-border);border-radius:var(--radius-md);">
+                    <span style="font-size:0.9rem;font-weight:600;">${FZ.escapeHTML(addr)}</span>
+                    <div style="display:flex;gap:8px;">
+                      <button type="button" class="btn btn--sm ${addr === activeLoc ? 'btn--primary' : 'btn--ghost'}" data-use-addr="${idx}">${addr === activeLoc ? 'Active Delivery' : 'Deliver Here'}</button>
+                      ${savedAddresses.length > 1 ? `<button type="button" class="btn btn--danger btn--sm" data-del-addr="${idx}">Delete</button>` : ''}
+                    </div>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+              <form id="add-address-form" style="display:flex;gap:10px;flex-wrap:wrap;">
+                <input type="text" id="new-saved-addr" class="form-control" style="flex:1;min-width:220px;" placeholder="Add a new delivery address &amp; pincode..." required>
+                <button type="submit" class="btn btn--outline btn--sm">Save Address</button>
+              </form>
+            </div>
+
+            ${
+              recent.length
+                ? `<div class="dash-panel">
+                    <h2 style="font-size:1.3rem;margin-bottom:14px;">Recently Viewed Produce</h2>
+                    <div class="products-grid" id="account-recent-grid">
+                      ${recent.slice(0, 4).map(Products.buildProductCardHTML).join('')}
+                    </div>
+                  </div>`
+                : ''
+            }
+          </section>
+        `;
+
+        const recentGrid = document.getElementById('account-recent-grid');
+        if (recentGrid) Products.bindProductGridEvents(recentGrid);
+
+        root.querySelectorAll('[data-use-addr]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const addr = savedAddresses[Number(btn.dataset.useAddr)];
+            if (addr) {
+              FZ.setDeliveryLocation(addr);
+              FZ.showToast('Active delivery address updated.');
+              renderApp();
+            }
+          });
+        });
+
+        root.querySelectorAll('[data-del-addr]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            savedAddresses.splice(Number(btn.dataset.delAddr), 1);
+            FZ.writeStorage(FZ.STORAGE_KEYS.SAVED_ADDRESSES, savedAddresses);
+            FZ.showToast('Address removed.');
+            renderApp();
+          });
+        });
+
+        document.getElementById('add-address-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = document.getElementById('new-saved-addr').value.trim();
+          if (val.length < 5) return;
+          if (!savedAddresses.includes(val)) savedAddresses.push(val);
+          FZ.writeStorage(FZ.STORAGE_KEYS.SAVED_ADDRESSES, savedAddresses);
+          FZ.setDeliveryLocation(val);
+          FZ.showToast('New address saved.');
+          renderApp();
+        });
+
+        document.getElementById('shop-logout-btn').addEventListener('click', () => {
+          Auth.logout();
+          FZ.showToast('Signed out of Customer Account.');
+          state.view = 'home';
+          renderApp();
+        });
+
+        document.getElementById('customer-profile-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const res = Auth.updateProfile({
+            name: document.getElementById('cp-name').value.trim(),
+            businessName: document.getElementById('cp-business').value.trim(),
+            phone: document.getElementById('cp-phone').value.trim(),
+            location: document.getElementById('cp-location').value.trim()
+          });
+          if (res.ok) {
+            FZ.showToast('Profile saved to LocalStorage.');
+            renderApp();
+          }
+        });
+      }
+
+      function renderApp() {
+        const root = document.getElementById('shop-app-root');
+        if (!root) return;
+
+        syncSubnav();
+        if (state.view === 'home') {
+          renderShoppingHome(root);
+        } else if (state.view === 'wishlist') {
+          renderWishlistView(root);
+        } else if (state.view === 'orders') {
+          renderOrdersView(root);
+        } else if (state.view === 'account') {
+          renderAccountView(root);
+        } else {
+          renderCatalogView(root);
+        }
+
+        // Re-bind sub-buttons inside rendered views handled by document delegation
+
+        FZ.renderIcons();
+      }
+
+      function syncBasketIndicators() {
+        const totals = Cart.getTotals();
+        const totalQty = totals.items.reduce((sum, i) => sum + i.qty, 0);
+        const floatingBar = document.getElementById('floating-basket-bar');
+        const floatingText = document.getElementById('floating-basket-text');
+        if (floatingBar && floatingText) {
+          floatingBar.classList.toggle('is-visible', totalQty > 0);
+          floatingText.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'} in basket · ${FZ.formatINR(totals.total)}`;
+        }
+      }
+
+      function syncCompareIndicator() {
+        const list = Products.getCompareList();
+        const pill = document.getElementById('floating-compare-pill');
+        const txt = document.getElementById('floating-compare-text');
+        if (pill && txt) {
+          pill.classList.toggle('is-visible', list.length > 0);
+          txt.textContent = `Compare (${list.length}/3)`;
+        }
+      }
+
+      function initSearchSuggestions() {
+        const input = document.getElementById('shop-search-input');
+        const box = document.getElementById('search-suggestions');
+        if (!input || !box) return;
+
+        function renderHistoryAndRecentDropdown() {
+          const history = Products.getSearchHistory();
+          const recent = Products.getRecentlyViewedProducts().slice(0, 3);
+          if (!history.length && !recent.length) {
+            box.classList.remove('is-open');
+            return;
+          }
+          box.innerHTML = `
+            ${
+              history.length
+                ? `<div style="padding:10px 14px;border-bottom:1px solid #EEF2EC;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:0.74rem;font-weight:700;text-transform:uppercase;color:var(--rs-text-muted);">
+                      <span>Recent Searches</span>
+                      <button type="button" id="clear-search-hist-btn" style="color:var(--rs-green);font-weight:700;">Clear</button>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      ${history.map((h) => `<button type="button" class="price-pill" style="padding:4px 10px;font-size:0.78rem;" data-suggest-name="${FZ.escapeHTML(h)}">${FZ.escapeHTML(h)}</button>`).join('')}
+                    </div>
+                  </div>`
+                : ''
+            }
+            ${
+              recent.length
+                ? `<div style="padding:8px 14px 4px;font-size:0.74rem;font-weight:700;text-transform:uppercase;color:var(--rs-text-muted);">Recently Viewed</div>` +
+                  recent
+                    .map(
+                      (p) => `<button type="button" class="search-suggestion-item" data-suggest-name="${FZ.escapeHTML(p.name)}">
+                        <span><strong>${FZ.escapeHTML(p.name)}</strong> · ${FZ.escapeHTML(p.farmerName)}</span>
+                        <span style="color:var(--rs-green);font-weight:700;">${FZ.formatINR(p.price)}</span>
+                      </button>`
+                    )
+                    .join('')
+                : ''
+            }
+          `;
+          box.classList.add('is-open');
+          const clearBtn = document.getElementById('clear-search-hist-btn');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              Products.clearSearchHistory();
+              box.classList.remove('is-open');
+            });
+          }
+        }
+
+        input.addEventListener('focus', () => {
+          if (!input.value.trim()) renderHistoryAndRecentDropdown();
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && input.value.trim()) {
+            Products.addSearchHistory(input.value.trim());
+            box.classList.remove('is-open');
+          }
+        });
+
+        input.addEventListener('input', () => {
+          const val = input.value.trim();
+          state.query = val;
+
+          if (!val) {
+            renderHistoryAndRecentDropdown();
+            if (state.view === 'catalog') renderApp();
+            return;
+          }
+
+          const q = val.toLowerCase();
+          const matches = Products.getAllProducts()
+            .filter((p) =>
+              [p.name, p.category, p.farmerName, p.farmName].filter(Boolean).some((f) => f.toLowerCase().includes(q))
+            )
+            .slice(0, 6);
+
+          if (matches.length) {
+            box.innerHTML = matches
+              .map(
+                (p) => `
+                <button type="button" class="search-suggestion-item" data-suggest-name="${FZ.escapeHTML(p.name)}">
+                  <span><strong>${FZ.escapeHTML(p.name)}</strong> · <span style="color:var(--rs-text-muted);">${FZ.escapeHTML(p.category)} · ${FZ.escapeHTML(p.farmerName)}</span></span>
+                  <span style="color:var(--rs-green);font-weight:700;">${FZ.formatINR(p.price)} / ${FZ.escapeHTML(p.unit)}</span>
+                </button>
+              `
+              )
+              .join('');
+            box.classList.add('is-open');
+          } else {
+            box.innerHTML = `<div style="padding:12px 16px;font-size:0.86rem;color:var(--rs-text-muted);">No matching products or farmers found for "${FZ.escapeHTML(val)}".</div>`;
+            box.classList.add('is-open');
+          }
+
+          state.view = 'catalog';
+          renderApp();
+        });
+
+        box.addEventListener('click', (e) => {
+          const item = e.target.closest('[data-suggest-name]');
+          if (!item) return;
+          const term = item.dataset.suggestName;
+          Products.addSearchHistory(term);
+          input.value = term;
+          state.query = term;
+          state.view = 'catalog';
+          box.classList.remove('is-open');
+          renderApp();
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.shop-search-wrap')) {
+            box.classList.remove('is-open');
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initLocationPicker();
+        readUrlParams();
+        initSearchSuggestions();
+        renderApp();
+        syncBasketIndicators();
+        syncCompareIndicator();
+        if (state.pendingPassportId && window.FarmzyPassport) {
+          window.FarmzyPassport.openPassportModal(state.pendingPassportId);
+          state.pendingPassportId = '';
+        }
+
+        const cmpPill = document.getElementById('floating-compare-pill');
+        if (cmpPill) cmpPill.addEventListener('click', Products.openCompareModal);
+        document.addEventListener('fz:compare-updated', syncCompareIndicator);
+
+        document.addEventListener('click', (e) => {
+          const navBtn = e.target.closest('[data-shop-nav]');
+          if (!navBtn) return;
+          e.preventDefault();
+          const target = navBtn.dataset.shopNav;
+          if (target === 'search') {
+            state.view = 'catalog';
+            renderApp();
+            document.getElementById('shop-search-input').focus();
+            return;
+          }
+          if (target === 'home') {
+            state.category = 'All';
+            state.farmerId = '';
+            state.query = '';
+            document.getElementById('shop-search-input').value = '';
+          }
+          state.view = target;
+          renderApp();
+        });
+
+        document.addEventListener('fz:shop-view', (e) => {
+          state.view = e.detail || 'home';
+          renderApp();
+        });
+
+        document.addEventListener('rs:auth-changed', () => {
+          renderApp();
+        });
+
+        document.addEventListener('rs:cart-updated', syncBasketIndicators);
+        document.addEventListener('rs:orders-updated', () => {
+          if (state.view === 'orders' || state.view === 'home') renderApp();
+          syncBasketIndicators();
+        });
+        document.addEventListener('rs:wishlist-updated', () => {
+          if (state.view === 'wishlist') renderApp();
+        });
+        document.addEventListener('rs:products-updated', renderApp);
+      });
+    })();
+  </script>
+</body>
+</html>

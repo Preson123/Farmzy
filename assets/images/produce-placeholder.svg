@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <rect width="400" height="300" fill="#E8F0E5"/>
+  <path d="M0 240C90 210 210 210 400 245V300H0V240Z" fill="#173F2B" fill-opacity="0.14"/>
+  <path d="M0 265C130 240 270 245 400 270V300H0V265Z" fill="#173F2B" fill-opacity="0.22"/>
+  <circle cx="200" cy="128" r="44" fill="#FFFFFF"/>
+  <circle cx="222" cy="108" r="6" fill="#E9A23B"/>
+  <path d="M200 152C200 152 178 140 178 122C178 111 188 103 200 102C212 103 222 111 222 122C222 140 200 152 200 152Z" fill="#173F2B"/>
+  <path d="M200 152V112" stroke="#E8F0E5" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M200 132L188 124M200 125L212 117" stroke="#E8F0E5" stroke-width="2" stroke-linecap="round"/>
+  <text x="200" y="198" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#173F2B">Farmzy Fresh Produce</text>
+</svg>

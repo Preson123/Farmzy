@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmzy Shop — Redirecting</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container" style="padding:80px 24px;text-align:center;">
+    <h1 style="font-size:1.6rem;margin-bottom:10px;">Opening Farmzy Customer Shop…</h1>
+    <p style="color:var(--rs-text-muted);margin-bottom:18px;">All fresh produce listings are available inside our grocery shopping application.</p>
+    <a href="shop.html" class="btn btn--primary">Continue to Farmzy Shop</a>
+  </main>
+  <script>
+    window.location.replace('shop.html' + window.location.search + window.location.hash);
+  </script>
+</body>
+</html>

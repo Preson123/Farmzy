@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Farmzy | Freshness from farms. Delivered to you.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+  <link rel="apple-touch-icon" href="assets/logo-icon.svg">
+  <meta name="theme-color" content="#173F2B">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Playfair+Display:ital,wght@0,600;0,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest" async onload="window.Farmzy && window.Farmzy.renderIcons()"></script>
+</head>
+<body>
+  <div class="announcement-bar">
+    <div class="announcement-bar__inner">
+      <span class="announcement-pill">Farmzy Account Access</span>
+      <span>Demo Authentication via LocalStorage · Separate Customer &amp; Farmer workspaces.</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-link" aria-label="Farmzy Home">
+        <img src="assets/logo.svg" alt="Farmzy — Freshness from farms. Delivered to you." class="brand-link__img">
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Customer Shop</a>
+        <a href="farmer.html" class="nav-link">Farmer Portal</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-page">
+    <div class="container">
+      <div class="auth-wrapper">
+        <aside class="auth-aside">
+          <div>
+            <img src="assets/logo-dark.svg" alt="Farmzy — Freshness from farms. Delivered to you." class="auth-logo-dark">
+            <h2>Sign in to Farmzy</h2>
+            <p>
+              Use an existing seeded account below or register a new Customer or Farmer profile. Role access is enforced per portal.
+            </p>
+          </div>
+
+          <div class="demo-quick-box">
+            <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--rs-gold);">
+              Supported Demo Credentials
+            </div>
+            <div style="font-size:0.84rem;color:rgba(255,255,255,0.88);display:grid;gap:6px;">
+              <div><strong>Customer:</strong> <code>ananya@farmzy.in</code> / <code>demo123</code></div>
+              <div><strong>Farmer 1:</strong> <code>ramesh@farmzy.in</code> / <code>demo123</code></div>
+              <div><strong>Farmer 2:</strong> <code>lakshmi@farmzy.in</code> / <code>demo123</code></div>
+              <div><strong>Farmer 3:</strong> <code>harpreet@farmzy.in</code> / <code>demo123</code></div>
+            </div>
+            <div style="font-size:0.74rem;color:rgba(255,255,255,0.64);margin-top:4px;">
+              Demo Notice: LocalStorage authentication is for frontend demonstration only and is not production security.
+            </div>
+          </div>
+        </aside>
+
+        <section class="auth-main">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab is-active" data-auth-tab="login">Sign In</button>
+            <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+          </div>
+
+          <div id="auth-error-box" class="form-error"></div>
+
+          <div id="auth-form-container"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.12);">
+        <img src="assets/logo-dark.svg" alt="Farmzy — Freshness from farms. Delivered to you." class="footer-logo-dark">
+        <span style="font-size:0.9rem;color:rgba(255,255,255,0.75);">Connecting farmers directly with customers, retailers, wholesalers, and businesses.</span>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 <strong data-brand-name>Farmzy</strong> · <span data-brand-slogan>Freshness from farms. Delivered to you.</span></span>
+        <span class="demo-disclaimer">
+          Frontend Demo Only: LocalStorage authentication is simulated and not production-grade security.
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const FZ = window.Farmzy;
+      const Auth = window.FarmzyAuth;
+
+      const params = new URLSearchParams(window.location.search);
+      const roleHint = params.get('role') === 'farmer' ? 'farmer' : 'buyer';
+      const nextUrl = params.get('next') || (roleHint === 'farmer' ? 'farmer.html' : 'shop.html');
+
+      let mode = params.get('mode') === 'register' ? 'register' : 'login';
+      let selectedRole = roleHint;
+
+      function showErr(msg) {
+        const box = document.getElementById('auth-error-box');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.add('is-visible');
+      }
+
+      function clearErr() {
+        const box = document.getElementById('auth-error-box');
+        if (!box) return;
+        box.textContent = '';
+        box.classList.remove('is-visible');
+      }
+
+      function redirectForUser(user) {
+        if (user.role === 'farmer') {
+          window.location.href = nextUrl === 'shop.html' ? 'farmer.html' : nextUrl;
+        } else {
+          window.location.href = nextUrl === 'farmer.html' ? 'shop.html' : nextUrl;
+        }
+      }
+
+      function render() {
+        clearErr();
+        document.querySelectorAll('[data-auth-tab]').forEach((tab) => {
+          tab.classList.toggle('is-active', tab.dataset.authTab === mode);
+        });
+
+        const container = document.getElementById('auth-form-container');
+        if (mode === 'login') {
+          container.innerHTML = `
+            <form id="common-login-form" style="display:grid;gap:14px;">
+              <div>
+                <div class="form-label" style="margin-bottom:8px;">Sign In As</div>
+                <div class="role-selector">
+                  <button type="button" class="role-option ${selectedRole === 'buyer' ? 'is-active' : ''}" data-pick-role="buyer">
+                    <strong>Customer</strong>
+                    <span>Shop groceries &amp; track orders</span>
+                  </button>
+                  <button type="button" class="role-option ${selectedRole === 'farmer' ? 'is-active' : ''}" data-pick-role="farmer">
+                    <strong>Farmer</strong>
+                    <span>Manage harvest &amp; dispatch</span>
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cl-email">Email Address</label>
+                <input class="form-control" id="cl-email" type="email" placeholder="${selectedRole === 'farmer' ? 'ramesh@farmzy.in' : 'ananya@farmzy.in'}" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cl-pass">Password</label>
+                <input class="form-control" id="cl-pass" type="password" placeholder="Enter password" required>
+              </div>
+              <button type="submit" class="btn btn--primary" style="margin-top:6px;">
+                Sign In to ${selectedRole === 'farmer' ? 'Farmer Portal' : 'Customer Shop'}
+              </button>
+            </form>
+          `;
+
+          container.querySelectorAll('[data-pick-role]').forEach((b) => {
+            b.addEventListener('click', () => {
+              selectedRole = b.dataset.pickRole;
+              render();
+            });
+          });
+
+          document.getElementById('common-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const res = Auth.login(
+              document.getElementById('cl-email').value,
+              document.getElementById('cl-pass').value,
+              selectedRole
+            );
+            if (!res.ok) {
+              showErr(res.error);
+              return;
+            }
+            redirectForUser(res.user);
+          });
+        } else {
+          container.innerHTML = `
+            <form id="common-register-form" style="display:grid;gap:14px;">
+              <div>
+                <div class="form-label" style="margin-bottom:8px;">Select Account Role</div>
+                <div class="role-selector">
+                  <button type="button" class="role-option ${selectedRole === 'buyer' ? 'is-active' : ''}" data-pick-role="buyer">
+                    <strong>Customer</strong>
+                    <span>Shop groceries &amp; track orders</span>
+                  </button>
+                  <button type="button" class="role-option ${selectedRole === 'farmer' ? 'is-active' : ''}" data-pick-role="farmer">
+                    <strong>Farmer</strong>
+                    <span>List crops &amp; manage orders</span>
+                  </button>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="cr-name">Full Name *</label>
+                  <input class="form-control" id="cr-name" type="text" placeholder="e.g. Kavitha Patil" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cr-phone">Phone Number</label>
+                  <input class="form-control" id="cr-phone" type="text" placeholder="+91 98000 12345">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cr-email">Email Address *</label>
+                <input class="form-control" id="cr-email" type="email" placeholder="you@example.in" required>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="cr-location">City / Village *</label>
+                  <input class="form-control" id="cr-location" type="text" placeholder="e.g. Mysuru, Karnataka" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cr-org">${selectedRole === 'farmer' ? 'Farm / Collective Name' : 'Business / Kitchen (Optional)'}</label>
+                  <input class="form-control" id="cr-org" type="text" placeholder="${selectedRole === 'farmer' ? 'e.g. Green Valley Farm' : 'e.g. Household'}">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cr-pass">Password *</label>
+                <input class="form-control" id="cr-pass" type="password" minlength="4" placeholder="Min 4 characters" required>
+              </div>
+              <button type="submit" class="btn btn--primary">
+                Create ${selectedRole === 'farmer' ? 'Farmer' : 'Customer'} Account
+              </button>
+            </form>
+          `;
+
+          container.querySelectorAll('[data-pick-role]').forEach((b) => {
+            b.addEventListener('click', () => {
+              selectedRole = b.dataset.pickRole;
+              render();
+            });
+          });
+
+          document.getElementById('common-register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const org = document.getElementById('cr-org').value;
+            const res = Auth.register({
+              name: document.getElementById('cr-name').value,
+              email: document.getElementById('cr-email').value,
+              password: document.getElementById('cr-pass').value,
+              phone: document.getElementById('cr-phone').value,
+              location: document.getElementById('cr-location').value,
+              role: selectedRole,
+              farmName: selectedRole === 'farmer' ? org : undefined,
+              businessName: selectedRole === 'buyer' ? org : undefined
+            });
+            if (!res.ok) {
+              showErr(res.error);
+              return;
+            }
+            redirectForUser(res.user);
+          });
+        }
+        FZ.renderIcons();
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('[data-auth-tab]').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            mode = tab.dataset.authTab;
+            render();
+          });
+        });
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies and build outputs
+node_modules/
+dist/
+build/
+.cache/
+coverage/
+
+# Logs, temp artifacts, and local browser profiles
+*.log
+*.tmp
+tmp/
+temp/
+fz-*/
+.playwright-mcp/
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

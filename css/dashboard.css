@@ -1,0 +1,400 @@
+/* ==========================================================================
+   Farmzy — Authentication, Farmer Dashboard & Buyer Dashboard Styles
+   ========================================================================== */
+
+.dash-page {
+  min-height: calc(100vh - 140px);
+  padding: 32px 0 64px;
+}
+
+/* Auth Screen */
+.auth-wrapper {
+  max-width: 960px;
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  background-color: var(--rs-white);
+  border: 1px solid var(--rs-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-aside {
+  background-color: var(--rs-green-dark);
+  color: var(--rs-white);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.auth-aside h2 {
+  color: var(--rs-white);
+  font-size: 1.9rem;
+  margin-bottom: 10px;
+}
+
+.auth-aside p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
+}
+
+.demo-quick-box {
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.auth-main {
+  padding: 38px 40px;
+}
+
+.auth-tabs {
+  display: inline-flex;
+  background-color: var(--rs-cream);
+  border: 1px solid var(--rs-border);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  margin-bottom: 24px;
+}
+
+.auth-tab {
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--rs-text-muted);
+}
+
+.auth-tab.is-active {
+  background-color: var(--rs-green);
+  color: var(--rs-white);
+}
+
+.role-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.role-option {
+  border: 1.5px solid var(--rs-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  text-align: left;
+  background-color: var(--rs-cream);
+  transition: all var(--transition);
+}
+
+.role-option.is-active {
+  border-color: var(--rs-green);
+  background-color: var(--rs-soft-green);
+}
+
+.role-option strong {
+  display: block;
+  color: var(--rs-green-dark);
+  font-size: 0.94rem;
+}
+
+.role-option span {
+  font-size: 0.78rem;
+  color: var(--rs-text-muted);
+}
+
+/* Dashboard Shell */
+.dash-shell {
+  display: grid;
+  grid-template-columns: 265px 1fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.dash-sidebar {
+  background-color: var(--rs-white);
+  border: 1px solid var(--rs-border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dash-user-card {
+  background-color: var(--rs-soft-green);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.dash-user-role {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: var(--rs-green);
+  color: var(--rs-white);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+}
+
+.dash-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dash-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--rs-text);
+  text-align: left;
+  transition: all var(--transition);
+}
+
+.dash-nav-btn:hover {
+  background-color: var(--rs-cream);
+}
+
+.dash-nav-btn.is-active {
+  background-color: var(--rs-green);
+  color: var(--rs-white);
+  font-weight: 600;
+}
+
+.dash-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.dash-header-card {
+  background-color: var(--rs-white);
+  border: 1px solid var(--rs-border);
+  border-radius: var(--radius-xl);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.kpi-card {
+  background-color: var(--rs-white);
+  border: 1px solid var(--rs-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.kpi-card__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--rs-text-muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-card__value {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--rs-green-dark);
+}
+
+.kpi-card__sub {
+  font-size: 0.78rem;
+  color: var(--rs-text-muted);
+  margin-top: 4px;
+}
+
+/* Panels & Forms */
+.dash-panel {
+  background-color: var(--rs-white);
+  border: 1px solid var(--rs-border);
+  border-radius: var(--radius-xl);
+  padding: 24px 26px;
+}
+
+.dash-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group--full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--rs-green-dark);
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid var(--rs-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--rs-white);
+  font-size: 0.92rem;
+  transition: border-color var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--rs-green);
+}
+
+.form-error {
+  background-color: var(--rs-danger-soft);
+  color: var(--rs-danger);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  margin-bottom: 14px;
+  display: none;
+}
+
+.form-error.is-visible {
+  display: block;
+}
+
+/* Data Tables */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.rs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.rs-table th {
+  text-align: left;
+  padding: 11px 12px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--rs-text-muted);
+  border-bottom: 1.5px solid var(--rs-border);
+}
+
+.rs-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #EEF2EC;
+  vertical-align: middle;
+}
+
+/* Order Progress Tracker */
+.order-card {
+  border: 1px solid var(--rs-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  background-color: var(--rs-cream);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.order-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.order-step {
+  background-color: var(--rs-white);
+  border: 1px solid var(--rs-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--rs-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.order-step.is-done {
+  background-color: var(--rs-soft-green);
+  border-color: var(--rs-green);
+  color: var(--rs-green-dark);
+}
+
+.chart-box {
+  position: relative;
+  height: 290px;
+  width: 100%;
+}
+
+@media (max-width: 980px) {
+  .auth-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .dash-shell {
+    grid-template-columns: 1fr;
+  }
+  .dash-sidebar {
+    position: static;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .order-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .form-grid,
+  .kpi-grid,
+  .order-steps {
+    grid-template-columns: 1fr;
+  }
+  .auth-main,
+  .auth-aside {
+    padding: 26px 22px;
+  }
+}

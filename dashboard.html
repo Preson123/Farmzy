@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting — Farmzy</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container" style="padding:80px 24px;text-align:center;">
+    <h1 style="font-size:1.6rem;margin-bottom:10px;">Opening your Farmzy workspace…</h1>
+    <p style="color:var(--rs-text-muted);margin-bottom:18px;">
+      Farmzy now provides separate experiences for Customers and Farmers.
+    </p>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <a href="shop.html" class="btn btn--primary">Customer Shop</a>
+      <a href="farmer.html" class="btn btn--outline">Farmer Portal</a>
+      <a href="login.html" class="btn btn--ghost">Sign In</a>
+    </div>
+  </main>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const user = window.FarmzyAuth.getCurrentUser();
+      const params = new URLSearchParams(window.location.search);
+      const roleParam = params.get('role');
+      const hash = window.location.hash;
+
+      if (user && user.role === 'farmer') {
+        window.location.replace('farmer.html');
+      } else if (user && user.role === 'buyer') {
+        window.location.replace('shop.html' + (hash === '#wishlist' || hash === '#orders' || hash === '#account' ? hash : '#orders'));
+      } else if (roleParam === 'farmer') {
+        window.location.replace('farmer.html');
+      } else if (hash === '#wishlist') {
+        window.location.replace('shop.html#wishlist');
+      } else {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+</body>
+</html>

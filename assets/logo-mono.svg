@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180">
+<g transform="translate(12 12)">
+<path d="M22 42h24l18 84h104l23-66H58" fill="none" stroke="#111111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="83" cy="145" r="10" fill="#111111"/><circle cx="151" cy="145" r="10" fill="#111111"/>
+<path d="M94 67C70 53 72 29 107 15c5 26-2 43-13 52Z" fill="#111111"/>
+<path d="M111 63c-2-25 11-46 43-54 1 28-16 47-43 54Z" fill="#111111"/>
+<path d="M89 112l45-30M111 124l54-37M139 124l30-21" stroke="#111111" stroke-width="8" stroke-linecap="round"/>
+</g>
+<text x="235" y="104" font-family="DM Sans,Arial,sans-serif" font-size="86" font-weight="800" letter-spacing="-4" fill="#111111">Farmzy</text>
+<path d="M240 121 Q440 143 648 121" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<text x="240" y="157" font-family="DM Sans,Arial,sans-serif" font-size="20" font-weight="600" fill="#111111">Freshness from farms. Delivered to you.</text>
+</svg>

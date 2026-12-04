@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Portal — Farmzy | Freshness from farms. Delivered to you.</title>
+  <meta name="description" content="Farmzy Farmer Portal for listing harvests, managing inventory, and updating order dispatch status.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+  <link rel="apple-touch-icon" href="assets/logo-icon.svg">
+  <meta name="theme-color" content="#173F2B">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Playfair+Display:ital,wght@0,600;0,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest" async onload="window.Farmzy && window.Farmzy.renderIcons()"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" async onload="window.dispatchEvent(new Event('fz:chartjs-loaded'))"></script>
+</head>
+<body>
+  <div class="announcement-bar">
+    <div class="announcement-bar__inner">
+      <span class="announcement-pill">Farmer Operations Portal</span>
+      <span>Dedicated workspace for partner farmers · Changes sync immediately to the Customer Shop.</span>
+    </div>
+  </div>
+
+  <!-- Independent Farmer Portal Header (Zero customer shopping controls) -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-link" aria-label="Farmzy Home">
+        <img src="assets/logo.svg" alt="Farmzy — Freshness from farms. Delivered to you." class="brand-link__img">
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Farmer Portal Header">
+        <a href="index.html" class="nav-link">Farmzy Home</a>
+        <a href="farmer.html" class="nav-link active">Farmer Portal</a>
+        <a href="shop.html" class="nav-link">View Customer Shop</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="status-pill status-pill--available" id="farmer-header-status">Grower Workspace</span>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-page">
+    <div class="container" id="farmer-portal-root"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.12);">
+        <img src="assets/logo-dark.svg" alt="Farmzy — Freshness from farms. Delivered to you." class="footer-logo-dark">
+        <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:0.9rem;">
+          <a href="index.html">Landing Page</a>
+          <a href="shop.html">Customer Shop</a>
+          <a href="login.html?role=farmer">Account Access</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 <strong data-brand-name>Farmzy</strong> · <span data-brand-slogan>Freshness from farms. Delivered to you.</span></span>
+        <span class="demo-disclaimer">
+          Demo Notice: LocalStorage authentication is simulated and is not production-grade security.
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/passport.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/farmer.js"></script>
+  <script>
+    (function () {
+      const FZ = window.Farmzy;
+      const Auth = window.FarmzyAuth;
+      const FarmerUI = window.FarmzyFarmerUI;
+
+      let activeTab = 'overview';
+
+      function renderFarmerLogin(root) {
+        root.innerHTML = `
+          <div class="auth-wrapper">
+            <aside class="auth-aside">
+              <div>
+                <img src="assets/logo-dark.svg" alt="Farmzy" class="auth-logo-dark">
+                <h2>Farmer Portal Sign In</h2>
+                <p>
+                  Sign in with your Farmer credentials to add produce listings, manage stock, review incoming customer orders, and update dispatch status.
+                </p>
+              </div>
+
+              <div class="demo-quick-box">
+                <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--rs-gold);">
+                  Supported Farmer Credentials
+                </div>
+                <div style="font-size:0.84rem;color:rgba(255,255,255,0.9);display:grid;gap:6px;">
+                  <div><strong>Ramesh Gowda:</strong> <code>ramesh@farmzy.in</code> / <code>demo123</code></div>
+                  <div><strong>Lakshmi Devi:</strong> <code>lakshmi@farmzy.in</code> / <code>demo123</code></div>
+                  <div><strong>Harpreet Singh:</strong> <code>harpreet@farmzy.in</code> / <code>demo123</code></div>
+                </div>
+                <div style="font-size:0.74rem;color:rgba(255,255,255,0.64);margin-top:4px;">
+                  Note: Frontend LocalStorage demo authentication only (not production security).
+                </div>
+              </div>
+            </aside>
+
+            <section class="auth-main">
+              <h1 style="font-size:1.75rem;margin-bottom:8px;">Sign In to Your Farm</h1>
+              <p style="font-size:0.9rem;color:var(--rs-text-muted);margin-bottom:20px;">
+                Customer accounts cannot access Farmer Portal operations.
+              </p>
+
+              <div id="farmer-login-err" class="form-error"></div>
+
+              <form id="farmer-login-form" style="display:grid;gap:14px;">
+                <div class="form-group">
+                  <label class="form-label" for="fl-email">Farmer Email *</label>
+                  <input class="form-control" id="fl-email" type="email" placeholder="ramesh@farmzy.in" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="fl-pass">Password *</label>
+                  <input class="form-control" id="fl-pass" type="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn--primary">Sign In to Farmer Portal</button>
+              </form>
+
+              <p style="font-size:0.86rem;color:var(--rs-text-muted);margin-top:18px;">
+                New grower? <a href="login.html?role=farmer&mode=register&next=farmer.html" style="color:var(--rs-green);font-weight:700;text-decoration:underline;">Register a Farmer account</a>
+              </p>
+            </section>
+          </div>
+        `;
+
+        document.getElementById('farmer-login-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const res = Auth.login(
+            document.getElementById('fl-email').value,
+            document.getElementById('fl-pass').value,
+            'farmer'
+          );
+          const errBox = document.getElementById('farmer-login-err');
+          if (!res.ok) {
+            errBox.textContent = res.error;
+            errBox.classList.add('is-visible');
+            return;
+          }
+          FZ.showToast(`Signed in as ${res.user.name}.`);
+          renderPortal();
+        });
+        FZ.renderIcons();
+      }
+
+      function renderCustomerBlocked(root, user) {
+        root.innerHTML = `
+          <div class="dash-panel" style="max-width:580px;margin:32px auto;text-align:center;">
+            <span class="section-eyebrow" style="margin-bottom:10px;">Role Restriction</span>
+            <h1 style="font-size:1.75rem;margin-bottom:10px;">Customer Account Detected</h1>
+            <p style="color:var(--rs-text-muted);margin-bottom:20px;">
+              You are currently signed in as <strong>${FZ.escapeHTML(user.name)}</strong> (Customer). The Farmer Portal is restricted to Farmer accounts.
+            </p>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+              <a href="shop.html" class="btn btn--primary">Return to Customer Shop</a>
+              <button type="button" id="farmer-block-logout" class="btn btn--outline">Sign Out &amp; Sign In as Farmer</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('farmer-block-logout').addEventListener('click', () => {
+          Auth.logout();
+          renderPortal();
+        });
+        FZ.renderIcons();
+      }
+
+      function renderFarmerWorkspace(root, user) {
+        const navItems = [
+          { id: 'overview', label: 'Overview', icon: 'layout-dashboard' },
+          { id: 'products', label: 'My Products', icon: 'sprout' },
+          { id: 'add-product', label: 'Add Product', icon: 'plus-circle' },
+          { id: 'traceability', label: 'Harvest & Traceability', icon: 'qr-code' },
+          { id: 'orders', label: 'Orders', icon: 'truck' },
+          { id: 'sales', label: 'Sales', icon: 'bar-chart-3' },
+          { id: 'farm', label: 'My Farm', icon: 'tractor' }
+        ];
+
+        root.innerHTML = `
+          <div class="dash-shell">
+            <aside class="dash-sidebar">
+              <div class="dash-user-card">
+                <span class="dash-user-role">Farmer Portal</span>
+                <div style="font-weight:700;font-size:1.05rem;color:var(--rs-green-dark);">${FZ.escapeHTML(user.name)}</div>
+                <div style="font-size:0.8rem;color:var(--rs-text-muted);">${FZ.escapeHTML(user.farmName || user.location)}</div>
+              </div>
+
+              <nav class="dash-nav" aria-label="Farmer Portal Navigation">
+                ${navItems
+                  .map(
+                    (item) => `
+                  <button type="button" class="dash-nav-btn ${activeTab === item.id ? 'is-active' : ''}" data-farmer-tab="${item.id}">
+                    <i data-lucide="${item.icon}" style="width:17px;height:17px;"></i>
+                    <span>${item.label}</span>
+                  </button>
+                `
+                  )
+                  .join('')}
+              </nav>
+
+              <div style="border-top:1px solid var(--rs-border);padding-top:14px;display:grid;gap:8px;">
+                <button type="button" id="farmer-logout-btn" class="btn btn--outline btn--sm" style="width:100%;">
+                  <i data-lucide="log-out" style="width:15px;height:15px;"></i>
+                  Logout
+                </button>
+                <button type="button" id="farmer-reset-demo-btn" class="btn btn--danger btn--sm" style="width:100%;">
+                  <i data-lucide="rotate-ccw" style="width:15px;height:15px;"></i>
+                  Reset Demo Data
+                </button>
+              </div>
+            </aside>
+
+            <section class="dash-content" id="farmer-main-panel"></section>
+          </div>
+        `;
+
+        const mainPanel = document.getElementById('farmer-main-panel');
+        FarmerUI.renderFarmerDashboard(mainPanel, user, activeTab, (nextTab) => {
+          activeTab = nextTab;
+          renderFarmerWorkspace(root, Auth.getCurrentUser());
+        });
+
+        root.querySelectorAll('[data-farmer-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeTab = btn.dataset.farmerTab;
+            renderFarmerWorkspace(root, Auth.getCurrentUser());
+          });
+        });
+
+        document.getElementById('farmer-logout-btn').addEventListener('click', () => {
+          Auth.logout();
+          FZ.showToast('Signed out of Farmer Portal.');
+          renderPortal();
+        });
+
+        document.getElementById('farmer-reset-demo-btn').addEventListener('click', () => {
+          FZ.resetDemoData();
+          FZ.showToast('Demo data restored.');
+          renderPortal();
+        });
+
+        FZ.renderIcons();
+      }
+
+      function renderPortal() {
+        const root = document.getElementById('farmer-portal-root');
+        if (!root) return;
+
+        const user = Auth.getCurrentUser();
+        const badge = document.getElementById('farmer-header-status');
+
+        if (!user) {
+          if (badge) badge.textContent = 'Sign In Required';
+          renderFarmerLogin(root);
+          return;
+        }
+
+        if (user.role !== 'farmer') {
+          if (badge) badge.textContent = 'Access Restricted';
+          renderCustomerBlocked(root, user);
+          return;
+        }
+
+        if (badge) badge.textContent = user.farmName || user.name;
+        renderFarmerWorkspace(root, user);
+      }
+
+      document.addEventListener('DOMContentLoaded', renderPortal);
+    })();
+  </script>
+</body>
+</html>

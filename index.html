@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmzy — Freshness from farms. Delivered to you.</title>
+  <meta name="description" content="Farmzy is an agricultural grocery marketplace connecting rural farmers directly with individual customers, retailers, wholesalers, and businesses.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
+  <link rel="apple-touch-icon" href="assets/logo-icon.svg">
+  <meta name="theme-color" content="#173F2B">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest" async onload="window.Farmzy && window.Farmzy.renderIcons()"></script>
+</head>
+<body data-landing-only="1">
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-bar__inner">
+      <span class="announcement-pill">Farmzy Marketplace</span>
+      <span>Direct farm-to-home agricultural groceries for households, retailers, wholesalers, and kitchens.</span>
+    </div>
+  </div>
+
+  <!-- Brand Landing Navigation (Strictly no cart, wishlist, or shopping controls) -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-link" aria-label="Farmzy Home">
+        <img src="assets/logo.svg" alt="Farmzy — Freshness from farms. Delivered to you." class="brand-link__img">
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="shop.html" class="nav-link">Shop Fresh Produce</a>
+        <a href="farmer.html" class="nav-link">Farmer Portal</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="reveal is-visible">
+            <span class="hero__badge">
+              <i data-lucide="sprout" style="width:16px;height:16px;color:var(--rs-green);"></i>
+              <span>Direct Agricultural Grocery Marketplace</span>
+            </span>
+            <h1 class="hero__title">
+              Freshness from farms. <em>Delivered to you.</em>
+            </h1>
+            <p class="hero__desc">
+              <strong data-brand-name>Farmzy</strong> bridges Indian rural growers directly with individual households, retailers, wholesalers, and restaurants—pairing farmer-owned pricing with modern grocery convenience.
+            </p>
+
+            <div class="hero__actions">
+              <a href="shop.html" class="btn btn--primary" id="landing-shop-btn">
+                <i data-lucide="shopping-bag" style="width:17px;height:17px;"></i>
+                <span>Shop Fresh Produce</span>
+                <i data-lucide="arrow-right" class="btn-arrow" style="width:16px;height:16px;"></i>
+              </a>
+              <a href="farmer.html" class="btn btn--outline" id="landing-farmer-btn">
+                <i data-lucide="tractor" style="width:17px;height:17px;"></i>
+                <span>Join as a Farmer</span>
+              </a>
+            </div>
+
+            <div class="hero__trust">
+              <div class="hero__trust-item">
+                <span class="hero__trust-value">Customer App</span>
+                <span class="hero__trust-label">Instant grocery discovery &amp; basket</span>
+              </div>
+              <div class="hero__trust-item">
+                <span class="hero__trust-value">Farmer Portal</span>
+                <span class="hero__trust-label">Inventory, pricing &amp; dispatch tracking</span>
+              </div>
+              <div class="hero__trust-item">
+                <span class="hero__trust-value">11 Aisles</span>
+                <span class="hero__trust-label">Produce, grains, pulses, dairy &amp; more</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__visual reveal is-visible">
+            <div class="hero__image-card">
+              <img
+                src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1200&q=85"
+                alt="Fresh vegetables and orchard fruits harvested for Farmzy buyers"
+                loading="eager"
+                fetchpriority="high"
+                onerror="this.onerror=null;this.src='assets/images/produce-placeholder.svg';"
+              >
+              <span class="hero__top-pill">
+                <i data-lucide="sun" style="width:14px;height:14px;color:var(--rs-gold-dark);"></i>
+                Farm-to-Kitchen Transparency
+              </span>
+              <div class="hero__floating-card">
+                <div class="hero__floating-icon">
+                  <i data-lucide="sprout" style="width:20px;height:20px;"></i>
+                </div>
+                <div>
+                  <div class="hero__floating-title">Two Purpose-Built Apps</div>
+                  <div class="hero__floating-sub">A fast grocery store for shoppers and a clean operations portal for farmers.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Farmzy -->
+    <section class="section section--white reveal" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">About Farmzy</span>
+            <h2 class="section-title">One platform, two dedicated experiences</h2>
+            <p class="section-subtitle">
+              We separate everyday grocery shopping from farm inventory management so both customers and growers get tools tailored to their work—backed by one shared catalog and order system.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-grid" style="gap:24px;">
+          <div class="benefit-card" style="background:var(--rs-cream);">
+            <div class="benefit-card__icon" style="background:var(--rs-soft-green);color:var(--rs-green);">
+              <i data-lucide="shopping-bag" style="width:22px;height:22px;"></i>
+            </div>
+            <h3 class="benefit-card__title">For Households, Retailers &amp; Kitchens</h3>
+            <p class="benefit-card__desc" style="margin-bottom:16px;">
+              Open the dedicated Customer Grocery App to explore 11 curated aisles, search live produce availability, compare farm origins, and manage your basket and order history.
+            </p>
+            <a href="shop.html" class="btn btn--primary btn--sm">
+              <span>Shop Fresh Produce</span>
+              <i data-lucide="arrow-right" class="btn-arrow" style="width:15px;height:15px;"></i>
+            </a>
+          </div>
+
+          <div class="benefit-card" style="background:var(--rs-cream);">
+            <div class="benefit-card__icon">
+              <i data-lucide="tractor" style="width:22px;height:22px;"></i>
+            </div>
+            <h3 class="benefit-card__title">For Farmers &amp; Rural Collectives</h3>
+            <p class="benefit-card__desc" style="margin-bottom:16px;">
+              Sign in to the dedicated Farmer Portal to publish harvests, adjust prices and stock quantities, review incoming orders, and update dispatch milestones directly.
+            </p>
+            <a href="farmer.html" class="btn btn--outline btn--sm">
+              <span>Open Farmer Portal</span>
+              <i data-lucide="arrow-right" class="btn-arrow" style="width:15px;height:15px;"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How Farmzy Works -->
+    <section class="section reveal" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">How Farmzy Works</span>
+            <h2 class="section-title">Connected from rural harvest to kitchen door</h2>
+            <p class="section-subtitle">Every listing, stock update, and order status flows seamlessly between the Farmer Portal and Customer App.</p>
+          </div>
+        </div>
+
+        <div class="journey-track">
+          <div class="journey-card">
+            <div class="journey-card__top">
+              <div class="journey-card__icon"><i data-lucide="clipboard-list" style="width:22px;height:22px;"></i></div>
+              <span class="journey-card__step">STEP 01</span>
+            </div>
+            <h3 class="step-card__title">Farmers Publish Harvests</h3>
+            <p class="step-card__desc">Growers sign in to the Farmer Portal to list produce categories, quantities, units, and farm-gate rates.</p>
+          </div>
+
+          <div class="journey-card">
+            <div class="journey-card__top">
+              <div class="journey-card__icon"><i data-lucide="search" style="width:22px;height:22px;"></i></div>
+              <span class="journey-card__step">STEP 02</span>
+            </div>
+            <h3 class="step-card__title">Shoppers Browse &amp; Search</h3>
+            <p class="step-card__desc">Customers open the Farmzy Shop to browse 11 grocery aisles, check origin details, and compare units.</p>
+          </div>
+
+          <div class="journey-card">
+            <div class="journey-card__top">
+              <div class="journey-card__icon"><i data-lucide="shopping-basket" style="width:22px;height:22px;"></i></div>
+              <span class="journey-card__step">STEP 03</span>
+            </div>
+            <h3 class="step-card__title">Orders Sync Instantly</h3>
+            <p class="step-card__desc">Simulated checkouts deduct available farm stock and route each order to the matching grower's portal.</p>
+          </div>
+
+          <div class="journey-card">
+            <div class="journey-card__top">
+              <div class="journey-card__icon"><i data-lucide="truck" style="width:22px;height:22px;"></i></div>
+              <span class="journey-card__step">STEP 04</span>
+            </div>
+            <h3 class="step-card__title">Transparent Status Updates</h3>
+            <p class="step-card__desc">Farmers update Confirmed, Packed, Dispatched, and Delivered milestones visible in Customer Order History.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Farmzy -->
+    <section class="section section--white reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Why Farmzy</span>
+            <h2 class="section-title">Designed for clarity, speed, and rural fairness</h2>
+          </div>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-card__icon"><i data-lucide="indian-rupee" style="width:22px;height:22px;"></i></div>
+            <h3 class="benefit-card__title">Farmer-Owned Pricing</h3>
+            <p class="benefit-card__desc">Growers manage their own pricing per kg, litre, dozen, or quintal with full visibility for households and wholesale buyers.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-card__icon"><i data-lucide="layers" style="width:22px;height:22px;"></i></div>
+            <h3 class="benefit-card__title">Modern Grocery Discovery</h3>
+            <p class="benefit-card__desc">Organized aisles across vegetables, fruits, grains, pulses, dairy, spices, oils, dry fruits, and seasonal harvests.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-card__icon"><i data-lucide="shield-check" style="width:22px;height:22px;"></i></div>
+            <h3 class="benefit-card__title">Role-Separated Workspaces</h3>
+            <p class="benefit-card__desc">Shoppers stay focused in a fast Blinkit-style store while farmers operate a structured inventory and dispatch console.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Farmer Stories / Spotlight -->
+    <section class="section section--soft reveal" id="farmers">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Farmer Spotlight</span>
+            <h2 class="section-title">Partner growers across Indian agri-clusters</h2>
+            <p class="section-subtitle">Explore stories from rural farms listing produce directly inside the Farmzy catalog.</p>
+          </div>
+        </div>
+
+        <div class="farmers-grid">
+          <article class="farmer-card">
+            <div class="farmer-card__top">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"
+                alt="Ramesh Gowda"
+                class="farmer-card__avatar"
+                onerror="this.onerror=null;this.src='assets/images/produce-placeholder.svg';"
+              >
+              <div>
+                <h3 class="farmer-card__name">Kaveri Natural Farms</h3>
+                <div class="farmer-card__location">
+                  <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
+                  Ramesh Gowda · Mandya, Karnataka
+                </div>
+              </div>
+            </div>
+            <p class="farmer-card__quote">
+              “Managing Nati tomatoes, okra, Sona Masoori rice, jaggery, and spices in the Farmer Portal keeps both local kitchens and family buyers supplied.”
+            </p>
+            <div class="farmer-card__tags">
+              <span class="farmer-tag">Vegetables</span>
+              <span class="farmer-tag">Spices &amp; Jaggery</span>
+            </div>
+          </article>
+
+          <article class="farmer-card">
+            <div class="farmer-card__top">
+              <img
+                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80"
+                alt="Lakshmi Devi"
+                class="farmer-card__avatar"
+                onerror="this.onerror=null;this.src='assets/images/produce-placeholder.svg';"
+              >
+              <div>
+                <h3 class="farmer-card__name">Sahyadri Harvest Collective</h3>
+                <div class="farmer-card__location">
+                  <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
+                  Lakshmi Devi · Nashik, Maharashtra
+                </div>
+              </div>
+            </div>
+            <p class="farmer-card__quote">
+              “Our collective updates cured red onions, Alphonso mangoes, unpolished toor dal, and ghani groundnut oil stock in real time.”
+            </p>
+            <div class="farmer-card__tags">
+              <span class="farmer-tag">Orchard Fruits</span>
+              <span class="farmer-tag">Pulses &amp; Oils</span>
+            </div>
+          </article>
+
+          <article class="farmer-card">
+            <div class="farmer-card__top">
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80"
+                alt="Harpreet Singh"
+                class="farmer-card__avatar"
+                onerror="this.onerror=null;this.src='assets/images/produce-placeholder.svg';"
+              >
+              <div>
+                <h3 class="farmer-card__name">Satluj Grain &amp; Dairy Co-op</h3>
+                <div class="farmer-card__location">
+                  <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
+                  Harpreet Singh · Ludhiana, Punjab
+                </div>
+              </div>
+            </div>
+            <p class="farmer-card__quote">
+              “From aged 1121 Basmati and Sharbati atta to chilled A2 cow milk and Kashmiri almonds, Farmzy keeps every dispatch transparent.”
+            </p>
+            <div class="farmer-card__tags">
+              <span class="farmer-tag">Grains &amp; Atta</span>
+              <span class="farmer-tag">A2 Dairy</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Dual Entry CTA -->
+    <section class="bottom-cta-band reveal">
+      <div class="container">
+        <div class="bottom-cta-box">
+          <div>
+            <span class="section-eyebrow" style="background:rgba(212,154,58,0.18);color:var(--rs-gold);margin-bottom:10px;">
+              Choose Your Farmzy Experience
+            </span>
+            <h2 class="bottom-cta-box__title">Shop fresh farm groceries or manage your harvest.</h2>
+            <p class="bottom-cta-box__desc">
+              Enter the Blinkit-style Customer Shopping App or sign in to the dedicated Farmer Operations Portal.
+            </p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="shop.html" class="btn btn--gold">
+              <span>Shop Fresh Produce</span>
+              <i data-lucide="arrow-right" class="btn-arrow" style="width:17px;height:17px;"></i>
+            </a>
+            <a href="farmer.html" class="btn btn--outline" style="color:var(--rs-white);border-color:rgba(255,255,255,0.45);">
+              Join as a Farmer
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/logo-dark.svg" alt="Farmzy — Freshness from farms. Delivered to you." class="footer-logo-dark">
+          <p class="footer-desc">
+            An agricultural grocery marketplace connecting Indian farmers directly with individual customers, retailers, wholesalers, and businesses.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Applications</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">Customer Shopping App</a></li>
+            <li><a href="farmer.html">Farmer Portal</a></li>
+            <li><a href="login.html">Sign In / Register</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Farmzy</a></li>
+            <li><a href="#how-it-works">How Farmzy Works</a></li>
+            <li><a href="#farmers">Farmer Spotlight</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Contact (Demo)</h4>
+          <ul class="footer-links">
+            <li><span data-brand-email>namaste@farmzy.demo</span></li>
+            <li>+91 80 4120 7788</li>
+            <li>Mandya &amp; Bengaluru Agri-Hub, Karnataka</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 <strong data-brand-name>Farmzy</strong>. All rights reserved.</span>
+        <span class="demo-disclaimer">
+          Frontend Demo Only: Uses LocalStorage persistence. Simulated authentication &amp; orders—not production security.
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

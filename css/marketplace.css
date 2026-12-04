@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Farmzy — Marketplace Page Styles
+   ========================================================================== */
+
+.market-hero {
+  background-color: var(--rs-green-dark);
+  color: var(--rs-white);
+  padding: 40px 0;
+}
+
+.market-hero__inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.market-hero__title {
+  color: var(--rs-white);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  margin-bottom: 6px;
+}
+
+.market-hero__sub {
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 560px;
+  font-size: 0.96rem;
+}
+
+.market-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 28px;
+  padding: 36px 0 72px;
+  align-items: start;
+}
+
+.filter-panel {
+  background-color: var(--rs-white);
+  border: 1px solid var(--rs-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.filter-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rs-border);
+}
+
+.filter-group__title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rs-green-dark);
+  margin-bottom: 10px;
+}
+
+.filter-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.filter-chip {
+  text-align: left;
+  padding: 9px 13px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--rs-text);
+  background-color: var(--rs-cream);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all var(--transition);
+}
+
+.filter-chip:hover {
+  background-color: var(--rs-soft-green);
+}
+
+.filter-chip.is-active {
+  background-color: var(--rs-green);
+  color: var(--rs-white);
+  font-weight: 600;
+}
+
+.filter-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--rs-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--rs-white);
+  font-size: 0.9rem;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: var(--rs-green);
+}
+
+.market-toolbar {
+  background-color: var(--rs-white);
+  border: 1px solid var(--rs-border);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.market-search-box {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--rs-cream);
+  border: 1px solid var(--rs-border);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+}
+
+.market-search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+.market-sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.market-results-count {
+  font-size: 0.88rem;
+  color: var(--rs-text-muted);
+  font-weight: 500;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .market-layout {
+    grid-template-columns: 1fr;
+  }
+  .filter-panel {
+    position: static;
+  }
+  .filter-chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
